@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Note</title>
+    <link rel="stylesheet" href="{% static 'css/curd.css' %}">
+</head>
+<body>
+    <h1 id="add_note_header">Add Note</h1>
+     <div id="container">
+        <form action="" id="add_note_form" method="post">
+        {% csrf_token %}
+         <div class="filed_containter">
+            <label for="text_field">Title</label><br>
+            <input type="text" name="text" id="text_field" required><br>
+         </div>
+         <div class="filed_containter">
+            <label for="textarea_field">Content</label><br>
+            <textarea name="textarea" id="textarea_field" required ></textarea><br>
+         </div>
+         <button type="submit" id="sumbit_btn">Save</button>
+    </form>
+     </div>
+</body>
+</html>

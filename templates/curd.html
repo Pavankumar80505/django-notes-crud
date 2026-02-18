@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CURD oparations</title>
+    <link rel="stylesheet" href="{% static 'css/curd.css' %}">
+</head>
+<body>
+    <h1 id="header">Your Notes</h1><hr>
+    <button id="add_note" style="background-color: blue; "><a href="{% url 'addnote' %}">Add Note</a></button>
+   
+    <div id="add_content">
+        {% for adds in add%}
+            <h3 class="content">{{adds.title}}</h3>
+            <p class="content">{{adds.content}}</p>
+            <button id="update_note" class="note_all" style="background-color: blue;  "><a href="{% url 'upd' adds.pk %}">Edit</a></button>
+            <button id="delete_note" class="note_all" style="background-color: red; "><a href="{% url 'delet' adds.pk %}">Delete</a></button>
+
+        {% endfor %}
+    </div>
+     
+</body>
+</html>
